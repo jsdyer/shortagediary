@@ -96,6 +96,31 @@ def render_page(page, tool, asset_prefix):
     return add_search_metadata(page, tool)
 
 
+def din_summary(folder):
+    """One public index for every visitor, with no per-medicine network query."""
+    import gzip
+    meta = json.loads((folder/'status.json').read_text())
+    groups = {}
+    total = 0
+    for part in meta['parts']:
+        for values in json.loads(gzip.decompress((folder/part).read_bytes())):
+            row = dict(zip(meta['fields'], values, strict=True))
+            total += 1
+            if row['kind'] != 'shortage' or not re.fullmatch(r'[0-9]{8}', row['din']):
+                continue
+            groups.setdefault(row['din'], []).append({k:row[k] for k in
+                ('id','status','reported','updated','estimate','end','maker')})
+    if total != meta['count'] or not groups:
+        raise ValueError('Incomplete DIN summary')
+    result = {}
+    for din, rows in groups.items():
+        rows.sort(key=lambda x:(x['updated'] or x['reported'],x['reported'],x['id']), reverse=True)
+        ongoing = [x for x in rows if x['status'] in ('active_confirmed','anticipated_shortage')]
+        result[din] = dict(count=len(rows), reports=ongoing or rows[:1])
+    (folder/'din-summary.json').write_text(json.dumps(dict(edition=meta['edition'], records=result),
+        ensure_ascii=False, separators=(',',':')))
+
+
 def build(root=ROOT):
     tool = metadata(root)
     output = root / "dist"
@@ -107,6 +132,8 @@ def build(root=ROOT):
     with tempfile.TemporaryDirectory(prefix="coolcode-tool-") as temporary:
         stage = Path(temporary) / "site"
         shutil.copytree(web, stage)
+        if tool["id"] == "shortagediary" and (stage/"data/status.json").exists():
+            din_summary(stage/"data")
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
         common = read_common_pages(root)

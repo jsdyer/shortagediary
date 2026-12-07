@@ -4,6 +4,7 @@ Look up a Canadian drug by name, ingredient or DIN. See when manufacturers repor
 
 <!-- coolcode:guide -->
 Search a Canadian medicine by name or DIN and open a report on its timeline. Filter by status or filing year, then follow the report to the publisher. The snapshot date matters because local pharmacy supply can differ. Compare histories across DINs whose latest filings use the same ingredient wording. A match does not establish interchangeability.
+DIN Compare now reads a compact summary from the same edition.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -31,3 +32,5 @@ Commit the reviewed inputs, source, tests, tool.json and this guide. Push main w
 ## Privacy
 
 The browser downloads the same records for every search. The shared counter receives aggregate tool events. Following a link opens its destination. Review the selections in any link you choose to share.
+
+The offline build regenerates data/din-summary.json from every validated part. It preserves eight-digit keys, counts shortage filings separately from discontinuations, and lists active or anticipated reports where present. Otherwise it shows the most recently updated historical report. Run python3 scripts/build.py after refreshing the archive. Publish Shortage Diary before testing the cross-tool lookup.

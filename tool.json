@@ -1,16 +1,25 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "shortagediary",
+  "title": "Shortage Diary",
+  "description": "Look up a Canadian drug by name, ingredient or DIN. See when manufacturers reported shortages, resolutions and discontinuations.",
+  "category": "field-kit",
+  "tags": [
+    "Canada",
+    "medication",
+    "shortages",
+    "discontinuations",
+    "DIN",
+    "pharmacy",
+    "history"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/shortagediary/",
+  "source": "https://github.com/jsdyer/shortagediary",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Health Product Shortages Canada manufacturer reports, from the dated original snapshot preserved by SORCShortages.",
+    "cadence": "Monthly"
   }
 }

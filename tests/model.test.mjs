@@ -1,21 +1,34 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import { interval, products, match } from '../web/model.mjs';
+test('estimates, avoided and reversed dates never imply duration', () => {
+  const r = {
+      kind: 'shortage',
+      status: 'active_confirmed',
+      start: '2026-01-01',
+      reported: '2026-01-02',
+      estimate: '2026-02-03',
+    },
+    d = '2026-01-04';
+  assert.equal(interval(r, d).days, 3);
+  for (const status of ['anticipated_shortage', 'avoided_shortage', 'resolved'])
+    assert.equal(interval({ ...r, status }, d).days, null);
+  assert.equal(
+    interval({ ...r, status: 'resolved', end: '2025-11-30' }, d).days,
+    null,
+  );
+  assert.equal(interval({ ...r, status: 'resolved', end: r.start }, d).days, 0);
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+test('leading zero and accents', () => {
+  const g = products([
+    {
+      din: '00123456',
+      brand: 'Exémple',
+      ingredient: '',
+      maker: '',
+      strength: '',
+      form: '',
+    },
+  ])[0];
+  assert.ok(match(g, '00123456') && match(g, 'exemple'));
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-12-07T13:50:02+00:00",
+  "edition": "2026-12-01",
+  "count": 30310,
+  "source": "https://sorc.ca/data/snapshots/2026-12-01-89991bb03095.json.gz",
+  "sha256": "89991bb03095eb48bc2ec5d3cfe50ac39f41374aeb09a5bcef2ec819281b97ae",
+  "fields": [
+    "kind",
+    "id",
+    "din",
+    "brand",
+    "ingredient",
+    "strength",
+    "form",
+    "maker",
+    "status",
+    "reported",
+    "updated",
+    "anticipated",
+    "start",
+    "estimate",
+    "end",
+    "planned",
+    "stopped",
+    "tier3"
+  ],
+  "parts": [
+    "reports-baeb74df92dd1603.json.gz",
+    "reports-b882a1d0888d2044.json.gz",
+    "reports-d2128bc94feb06b6.json.gz",
+    "reports-4efa2835171d9001.json.gz",
+    "reports-59e9c2be54652647.json.gz",
+    "reports-29f1b74c1968d832.json.gz",
+    "reports-b057eb02eccdff1e.json.gz",
+    "reports-3e8b3b5b2ceb561d.json.gz",
+    "reports-066afaf38bae5620.json.gz",
+    "reports-d2959bcd4d6305b3.json.gz"
+  ]
+}

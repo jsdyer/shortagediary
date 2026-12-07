@@ -324,3 +324,7 @@ summary {
 select {
   max-width: 100%;
 }
+
+.peers{margin-top:1.5rem;border-top:1px solid currentColor;overflow-wrap:anywhere}
+.peers button{width:100%;text-align:left;white-space:normal;margin:.25rem 0}
+.peers button span{display:block;padding-left:.5rem;margin-top:.3rem;font-weight:400}

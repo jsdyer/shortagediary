@@ -32,3 +32,10 @@ test('leading zero and accents', () => {
   ])[0];
   assert.ok(match(g, '00123456') && match(g, 'exemple'));
 });
+
+import {ingredientPeers} from '../web/model.mjs';
+test('ingredient wording keeps combination punctuation and excludes missing DINs',()=>{
+  const g=(key,ingredient)=>({key,latest:{din:key,ingredient}});
+  const a=g('1','A + B'),b=g('2','a  + b');
+  assert.deepEqual(ingredientPeers([a,b,g('3','AB'),g('','A + B')],a),[b]);
+});

@@ -88,3 +88,12 @@ export function match(g, q) {
   }
   return text.split(/\s+/).every((s) => g.terms.includes(norm(s)));
 }
+
+// Keep ingredient punctuation and combination order. Only compare the most
+// recently filed label for each DIN, without inferring equivalence.
+export function ingredientPeers(groups, current) {
+  const key = value => (value || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+  const wanted = key(current.latest.ingredient);
+  if (!wanted || ['unknown','n/a','none','-'].includes(wanted)) return [];
+  return groups.filter(g => g.latest.din && g.key !== current.key && key(g.latest.ingredient) === wanted);
+}

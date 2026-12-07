@@ -20,6 +20,10 @@ def exercise(page):
     page.locator("#history summary").first.click()
     page.fill("#q", "semaglutide")
     assert page.locator("#list button").count() > 0
+    page.locator(".peers").wait_for()
+    if page.locator(".peers button:visible").count():
+        page.locator(".peers button").first.click()
+        assert page.input_value("#q").isdigit()
     page.fill("#q", "no-such-drug-xyz")
     assert "No matches" in page.inner_text("#history")
     assert "semaglutide" not in page.url and not page.is_visible("#share")

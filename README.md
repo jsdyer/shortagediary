@@ -3,7 +3,7 @@
 Look up a Canadian drug by name, ingredient or DIN. See when manufacturers reported shortages, resolutions and discontinuations.
 
 <!-- coolcode:guide -->
-Search a Canadian medicine by name or DIN and open a report on its timeline. Filter by status or filing year, then follow the report to the publisher. The snapshot date matters because local pharmacy supply can differ.
+Search a Canadian medicine by name or DIN and open a report on its timeline. Filter by status or filing year, then follow the report to the publisher. The snapshot date matters because local pharmacy supply can differ. Compare histories across DINs whose latest filings use the same ingredient wording. A match does not establish interchangeability.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation

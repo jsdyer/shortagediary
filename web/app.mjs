@@ -11,7 +11,7 @@ import {
   num,
   link,
 } from './common.mjs';
-import { states, products, match, interval, dateOk } from './model.mjs';
+import { ingredientPeers, states, products, match, interval, dateOk } from './model.mjs';
 async function chunk(name, fields) {
   if (!/^reports-[a-f0-9]{16}\.json\.gz$/.test(name))
     throw Error('Unexpected file');
@@ -282,6 +282,35 @@ async function main() {
     );
     $('more').hidden = hits.length <= limit;
     detail(current, meta);
+    if (current?.latest.ingredient) {
+      const peers = ingredientPeers(groups, current);
+      const panel = el('section', null, 'peers');
+      panel.append(el('h3', 'Other DINs with the same ingredient wording'),
+        el('p', current.latest.ingredient + ' · ' + num(peers.length) + ' other DINs across all years and statuses.'),
+        el('p', 'Each entry shows the most recently filed report for that DIN in this snapshot. Strengths, forms and other details may differ. Matching text cannot establish interchangeability or local supply. Opening a history clears the filters.'));
+      const list = el('div');
+      let shown = 0;
+      const more = button('Show more matching DINs', append);
+      function append() {
+        for (const g of peers.slice(shown, shown + 12)) {
+          const r = g.latest;
+          const pick = button([r.brand, r.strength, r.form, 'DIN ' + r.din].filter(Boolean).join(' · '), () => {
+            search(r.din);
+            $('history').tabIndex = -1;
+            $('history').focus();
+          });
+          const note = el('span', [r.maker, r.reported, states[r.status][0], num(g.rows.length) + ' reports'].filter(Boolean).join(' · '));
+          note.style.borderLeft = '5px solid ' + states[r.status][1];
+          pick.append(note);
+          list.append(pick);
+          shown++;
+        }
+        more.hidden = shown >= peers.length;
+      }
+      append();
+      panel.append(list, more);
+      $('history').append(panel);
+    }
   }
   function search(q) {
     $('q').value = q;
